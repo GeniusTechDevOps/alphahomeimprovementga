@@ -23,24 +23,24 @@ const data: RootObject = await response.json();
     <head>
         <meta charset="UTF-8" />
         <title>{title ?? "Linktree"} | {data.name}</title>
-        <meta name="description" content={data.slogan?.[0] ?? description} />
+        <meta name="description" content={description ?? "We are a company dedicated to providing top-notch services and solutions to meet your needs. Our commitment to excellence and customer satisfaction sets us apart."} />
         <meta name="viewport" content="width=device-width" />
         <link
             rel="icon"
-            href={data.logos?.favicon ?? favicon ?? "/favicon.svg"}
+            href={data.logos?.favicon ? data.logos.favicon : "/favicon.svg"}
         />
         <meta name="generator" content={Astro.generator} />
         <meta name="keywords" content={keywords} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={featuredImage} />
+        <meta property="og:title" content={title ?? "Linktree"} />
+        <meta property="og:description" content={description ?? "We are a company dedicated to providing top-notch services and solutions to meet your needs. Our commitment to excellence and customer satisfaction sets us apart."} />
+        <meta property="og:image" content={featuredImage ?? data.logos.favicon} />
         <meta property="og:type" content="website" />
 
         <!-- mostrar imagen en la card al enviar -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={featuredImage} />
+        <meta name="twitter:title" content={title ?? "Linktree"} />
+        <meta name="twitter:description" content={description ?? "We are a company dedicated to providing top-notch services and solutions to meet your needs. Our commitment to excellence and customer satisfaction sets us apart."} />
+        <meta name="twitter:image" content={featuredImage ?? data.logos.favicon} />
         <link href="../assets/css/styles.css" rel="stylesheet" />
         <link href="../assets/css/button.css" rel="stylesheet" />
     </head>
