@@ -44,7 +44,7 @@ const HeroSection2: React.FC<HeroSection2Props> = ({ data }) => {
         <div className="absolute inset-0 w-full h-full rounded-xl">
           <video autoPlay loop muted className="w-full h-full object-cover rounded-xl">
             <source
-              src="assets/img/pool-stock.mp4"
+              src="assets/img/flooring-stock.mp4"
               type="video/mp4"
             />
           </video>
