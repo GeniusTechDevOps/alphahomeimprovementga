@@ -40,7 +40,7 @@ const aboutSection = data?.sectionsHomeAbout.filter(
   featuredImage={data.logos.favicon}
   keywords={data.services.map((service) => service.title).join(", ")}
 >
-  <HeroSection2 data={data} client:load />
+  <HeroSection2 data={data} dataBlock={dataBlocks[0]} client:load />
   <BlockOne data={data} homeSection={homeSection} />
   <div class="mb-[-200px] md:pt-16">
     <div class="flex justify-center flex-col text-center">

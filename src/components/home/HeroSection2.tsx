@@ -5,15 +5,16 @@ import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-import type { RootObject } from "../../interfaces/dbData";
+import type { RootObject, SectionsHomeAbout } from "../../interfaces/dbData";
 import Counter from "../global/Counter";
 import ButtonContent from "../buttons/Buttons";
 
 interface HeroSection2Props {
   data: RootObject; // Asegúrate de que RootObject está bien definido y accesible.
+  dataBlock: SectionsHomeAbout;
 }
 
-const HeroSection2: React.FC<HeroSection2Props> = ({ data }) => {
+const HeroSection2: React.FC<HeroSection2Props> = ({ data, dataBlock }) => {
   const yearExperiense = data.yearsExperience;
   const miles = data.milesCover;
   const city = data.dataGeneral.location[0].city;
@@ -61,7 +62,7 @@ const HeroSection2: React.FC<HeroSection2Props> = ({ data }) => {
                 {data.slogan[0]}
               </h1>
             </div>
-            <p className="text-white mb-4 text-center">{data.valuesContent.mission}</p>
+            <p className="text-white mb-4 text-center">{dataBlock.text}</p>
             <ButtonContent />
           </div>
         </div>
